@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Space Robot G7</title>
+<title>Space AI G7</title>
 <style>
   :root { --robot-color: #00d2ff; --bg-space: #070b19; }
   * { box-sizing: border-box; font-family: Tahoma, sans-serif; }
@@ -14,41 +14,43 @@
     color: #fff; display: flex; flex-direction: column; height: 100vh; overflow: hidden;
   }
   header {
-    background: #0d1530; padding: 12px 15px; display: flex;
+    background: #0d1530; padding: 10px 12px; display: flex;
     justify-content: space-between; align-items: center; border-bottom: 1px solid #1e2d5a;
   }
   .nav-btns button {
     background: #1a2956; color: #fff; border: 1px solid #304996;
-    padding: 6px 10px; border-radius: 15px; cursor: pointer; font-size: 12px;
+    padding: 6px 8px; border-radius: 12px; cursor: pointer; font-size: 11px; margin-right: 2px;
   }
-  #chat-box { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 95px; }
-  .msg { max-width: 78%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; }
+  #chat-box { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 100px; }
+  .msg { max-width: 80%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.6; }
   .user-msg { background: #1e429f; align-self: flex-start; }
   .bot-msg { background: #131d3b; border: 1px solid #263973; align-self: flex-end; }
   #robot-container {
-    position: fixed; bottom: 75px; left: 15px; width: 75px; height: 85px;
+    position: fixed; bottom: 72px; left: 12px; width: 72px; height: 82px;
     background: #131d3b; border: 2px solid var(--robot-color); border-radius: 25px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     box-shadow: 0 0 15px var(--robot-color); transition: all 0.3s ease; z-index: 10;
   }
-  #robot-face { font-size: 24px; user-select: none; }
+  #robot-face { font-size: 22px; user-select: none; }
   #robot-status { font-size: 10px; color: #a3bffa; margin-top: 4px; }
   #input-area { background: #0d1530; padding: 10px; display: flex; gap: 8px; border-top: 1px solid #1e2d5a; z-index: 20; }
   #user-input { flex: 1; padding: 10px 15px; border-radius: 20px; border: 1px solid #2b4182; background: #16224a; color: #fff; outline: none; }
-  #send-btn { background: var(--robot-color); color: #070b19; border: none; padding: 0 18px; border-radius: 20px; font-weight: bold; cursor: pointer; }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(5, 8, 20, 0.92); z-index: 50; justify-content: center; align-items: center; padding: 20px; }
-  .modal-content { background: #111a36; border: 1px solid #2e468f; border-radius: 20px; width: 100%; max-width: 400px; padding: 20px; text-align: center; }
-  .option-btn { display: block; width: 100%; padding: 10px; margin: 8px 0; background: #1b2a57; color: #fff; border: 1px solid #3550a3; border-radius: 12px; cursor: pointer; }
-  .close-btn { background: #9b1c1c; border: none; margin-top: 15px; }
-  .color-picker { display: flex; justify-content: center; gap: 10px; margin: 15px 0; }
-  .color-dot { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; }
+  #send-btn { background: var(--robot-color); color: #070b19; border: none; padding: 0 16px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(5, 8, 20, 0.94); z-index: 50; justify-content: center; align-items: center; padding: 15px; }
+  .modal-content { background: #111a36; border: 1px solid #2e468f; border-radius: 20px; width: 100%; max-width: 420px; padding: 18px; text-align: center; max-height: 85vh; overflow-y: auto; }
+  .option-btn { display: block; width: 100%; padding: 10px; margin: 8px 0; background: #1b2a57; color: #fff; border: 1px solid #3550a3; border-radius: 12px; cursor: pointer; font-size: 13px; }
+  .close-btn { background: #9b1c1c; border: none; margin-top: 12px; }
+  .color-picker { display: flex; justify-content: center; gap: 10px; margin: 12px 0; }
+  .color-dot { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; }
+  .teach-input { width: 100%; padding: 10px; margin: 6px 0; border-radius: 10px; border: 1px solid #3550a3; background: #0b1124; color: #fff; }
 </style>
 </head>
 <body>
 
 <header>
-  <div><b>&#1585;&#1608;&#1576;&#1608;&#1578; &#1587;&#1575;&#1576;&#1593;</b></div>
+  <div><b>&#1585;&#1608;&#1576;&#1608;&#1578; 7</b></div>
   <div class="nav-btns">
+    <button onclick="openModal('teach-modal')">+ &#1593;&#1604;&#1605;&#1606;&#1610;</button>
     <button onclick="openModal('games-modal')">&#1571;&#1604;&#1593;&#1575;&#1576;</button>
     <button onclick="openModal('stories-modal')">&#1585;&#1608;&#1575;&#1610;&#1575;&#1578;</button>
     <button onclick="openModal('settings-modal')">&#1575;&#1604;&#1588;&#1603;&#1604;</button>
@@ -56,7 +58,7 @@
 </header>
 
 <div id="chat-box">
-  <div class="msg bot-msg">&#1571;&#1607;&#1604;&#1575;&#164b; &#1576;&#1603;&#1616;! &#1575;&#1587;&#1571;&#1604;&#1610;&#1606;&#1642; &#1605;&#1606; &#1603;&#1578;&#1575;&#1576; &#1575;&#1604;&#1589;&#1601; &#1575;&#1604;&#1587;&#1575;&#1576;&#1593; &#1571;&#1608; &#1575;&#1581;&#1603;&#1610; &#1604;&#1610; &#1605;&#1588;&#1575;&#1593;&#1585;&#1603;!</div>
+  <div class="msg bot-msg">&#1571;&#1607;&#1604;&#1575;&#164b;! &#1575;&#1587;&#1571;&#1604;&#1610;&#1606;&#1610; &#1593;&#1606; &#1575;&#1604;&#1605;&#1606;&#1607;&#1580; (&#1575;&#1604;&#1582;&#1604;&#1610;&#1629;&#1548; &#1575;&#1604;&#1584;&#1585;&#1629;&#1548; &#1575;&#1604;&#1578;&#1576;&#1582;&#1585;&#1548; &#1575;&#1604;&#1605;&#1576;&#1578;&#1583;&#1571;&#1548; &#1575;&#1604;&#1573;&#1605;&#1575;&#1585;&#1575;&#1578;&#1548; &#1575;&#1604;&#1603;&#1608;&#1575;&#1603;&#1576;) &#1571;&#1608; &#1575;&#1590;&#1594;&#1610; (+ &#1593;&#1604;&#1605;&#1606;&#1610;) &#1604;&#1578;&#1590;&#1610;&#1601;&#1610; &#1587;&#1572;&#1575;&#1604; &#1605;&#1606; &#1603;&#1578;&#1575;&#1576;&#1603;!</div>
 </div>
 
 <div id="robot-container">
@@ -68,9 +70,20 @@
   <input type="text" id="user-input" placeholder="&#1575;&#1603;&#1578;&#1576;&#1610; &#1607;&#1606;&#1575;..." onkeypress="if(event.key==='Enter') sendMessage()">
   <button id="send-btn" onclick="sendMessage()">&#1573;&#1585;&#1587;&#1575;&#1604;</button>
 </div>
+<div id="teach-modal" class="modal">
+  <div class="modal-content">
+    <h3>&#1593;&#1604;&#1605;&#1606;&#1610; &#1605;&#1606; &#1603;&#1578;&#1575;&#1576;&#1603;</h3>
+    <input type="text" id="new-q" class="teach-input" placeholder="&#1575;&#1604;&#1587;&#1572;&#1575;&#1604; &#1571;&#1608; &#1575;&#1604;&#1603;&#1604;&#1605;&#1577;">
+    <textarea id="new-a" class="teach-input" rows="3" placeholder="&#1575;&#1604;&#1573;&#1580;&#1575;&#1576;&#1577; &#1605;&#1606; &#1575;&#1604;&#1603;&#1578;&#1575;&#1576;"></textarea>
+    <button class="option-btn" style="background:#0e7490" onclick="saveNewKnowledge()">&#1581;&#1601;&#1592;</button>
+    <p id="teach-msg" style="color:#55efc4; font-size:12px;"></p>
+    <button class="option-btn close-btn" onclick="closeModal('teach-modal')">&#1573;&#1594;&#1604;&#1575;&#1602;</button>
+  </div>
+</div>
+
 <div id="settings-modal" class="modal">
   <div class="modal-content">
-    <h3>&#1604;&#1608;&#1606; &#1608;&#1588;&#1603;&#1604; &#1575;&#1604;&#1585;&#1608;&#1576;&#1608;&#1578;</h3>
+    <h3>&#1578;&#1582;&#1589;&#1610;&#1589; &#1575;&#1604;&#1585;&#1608;&#1576;&#1608;&#1578;</h3>
     <div class="color-picker">
       <div class="color-dot" style="background:#00d2ff" onclick="changeColor('#00d2ff')"></div>
       <div class="color-dot" style="background:#ff6b81" onclick="changeColor('#ff6b81')"></div>
@@ -103,88 +116,63 @@
 
 <div id="stories-modal" class="modal">
   <div class="modal-content">
-    <h3>&#1585;&#1608;&#1575;&#1610;&#1575;&#1578; &#1576;&#1583;&#1608;&#1606; &#1606;&#1578;</h3>
-    <button class="option-btn" onclick="readStory(1)">&#1585;&#1608;&#1575;&#1610;&#1577; 1: &#1575;&#1604;&#1603;&#1608;&#1603;&#1576; &#1575;&#1604;&#1605;&#1601;&#1602;&#1608;&#1583;</button>
-    <button class="option-btn" onclick="readStory(2)">&#1585;&#1608;&#1575;&#1610;&#1577; 2: &#1605;&#1582;&#1578;&#1576;&#1585; &#1575;&#1604;&#1586;&#1605;&#1606;</button>
-    <div id="story-text" style="background:#0b1124; padding:12px; border-radius:10px; margin-top:10px; display:none; line-height:1.6;"></div>
+    <h3>&#1605;&#1603;&#1578;&#1576;&#1577; &#1575;&#1604;&#1585;&#1608;&#1575;&#1610;&#1575;&#1578;</h3>
+    <button class="option-btn" onclick="readStory(1)">&#1576;&#1587;&#1578;&#1575;&#1606; &#1575;&#1604;&#1578;&#1601;&#1575;&#1581; &#1575;&#1604;&#1605;&#1581;&#1585;&#1605;</button>
+    <button class="option-btn" onclick="readStory(2)">&#1575;&#1604;&#1605;&#1581;&#1591;&#1577; 005 &#1608;&#1587;&#1585; &#1575;&#1604;&#1584;&#1575;&#1603;&#1585;&#1577;</button>
+    <div id="story-text" style="text-align:right; background:#0b1124; padding:12px; border-radius:10px; margin-top:10px; display:none; line-height:1.7; font-size:13px; max-height:280px; overflow-y:auto;"></div>
     <button class="option-btn close-btn" onclick="closeModal('stories-modal')">&#1573;&#1594;&#1604;&#1575;&#1602;</button>
   </div>
 </div>
+<div id="teach-modal" class="modal">
+  <div class="modal-content">
+    <h3>&#1593;&#1604;&#1605;&#1606;&#1610; &#1605;&#1606; &#1603;&#1578;&#1575;&#1576;&#1603;</h3>
+    <input type="text" id="new-q" class="teach-input" placeholder="&#1575;&#1604;&#1587;&#1572;&#1575;&#1604; &#1571;&#1608; &#1575;&#1604;&#1603;&#1604;&#1605;&#1577;">
+    <textarea id="new-a" class="teach-input" rows="3" placeholder="&#1575;&#1604;&#1573;&#1580;&#1575;&#1576;&#1577; &#1605;&#1606; &#1575;&#1604;&#1603;&#1578;&#1575;&#1576;"></textarea>
+    <button class="option-btn" style="background:#0e7490" onclick="saveNewKnowledge()">&#1581;&#1601;&#1592;</button>
+    <p id="teach-msg" style="color:#55efc4; font-size:12px;"></p>
+    <button class="option-btn close-btn" onclick="closeModal('teach-modal')">&#1573;&#1594;&#1604;&#1575;&#1602;</button>
+  </div>
+</div>
 
-<script>
-  const book = [
-    { k: "\u0627\u0644\u062e\u0644\u064a\u0629", a: "[\u0645\u0646 \u0627\u0644\u0643\u062a\u0627\u0628 - \u0641\u0635\u0644 1]: \u0627\u0644\u062e\u0644\u064a\u0629 \u0647\u064a \u0648\u062d\u062f\u0629 \u0627\u0644\u0628\u0646\u0627\u0621 \u0641\u064a \u0627\u0644\u0643\u0627\u0626\u0646 \u0627\u0644\u062d\u064a." },
-    { k: "\u0627\u0644\u062a\u0628\u062e\u0631", a: "[\u0645\u0646 \u0627\u0644\u0643\u062a\u0627\u0628 - \u0641\u0635\u0644 2]: \u0627\u0644\u062a\u0628\u062e\u0631 \u0647\u0648 \u062a\u062d\u0648\u0644 \u0627\u0644\u0633\u0627\u0626\u0644 \u0625\u0644\u0649 \u063a\u0627\u0632." },
-    { k: "\u0627\u0644\u0634\u0645\u0633\u064a\u0629", a: "[\u0645\u0646 \u0627\u0644\u0643\u062a\u0627\u0628 - \u0641\u0635\u0644 3]: \u062a\u062a\u0643\u0648\u0646 \u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u0634\u0645\u0633\u064a\u0629 \u0645\u0646 \u0627\u0644\u0634\u0645\u0633 \u0648 8 \u0643\u0648\u0627\u0643\u0628." }
-  ];
-  const quizzes = {
-    1: { q: "\u0645\u0627 \u0647\u064a \u0648\u062d\u062f\u0629 \u0627\u0644\u0628\u0646\u0627\u0621 \u0644\u0644\u0643\u0627\u0626\u0646 \u0627\u0644\u062d\u064a\u061f", o: ["\u0627\u0644\u0630\u0631\u0629", "\u0627\u0644\u062e\u0644\u064a\u0629"], c: 1 },
-    2: { q: "\u062a\u062d\u0648\u0644 \u0627\u0644\u0633\u0627\u0626\u0644 \u0625\u0644\u0649 \u063a\u0627\u0632 \u064a\u0633\u0645\u0649\u061f", o: ["\u0627\u0644\u062a\u062c\u0645\u062f", "\u0627\u0644\u062a\u0628\u062e\u0631"], c: 1 },
-    3: { q: "\u0643\u0645 \u0639\u062f\u062f \u0643\u0648\u0627\u0643\u0628 \u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u0634\u0645\u0633\u064a\u0629\u061f", o: ["8", "9"], c: 0 }
-  };
-  const stories = {
-    1: "\u0641\u064a \u0639\u0627\u0645 2090 \u0627\u0643\u062a\u0634\u0641\u062a \u0644\u064a\u0644\u0649 \u0643\u0648\u0643\u0628\u0627\u064b \u064a\u0636\u064a\u0621 \u0628\u0627\u0644\u0639\u0644\u0648\u0645...",
-    2: "\u0648\u062c\u062f \u0633\u0627\u0644\u0645 \u0633\u0627\u0639\u0629 \u062a\u0646\u0642\u0644\u0647 \u0639\u0628\u0631 \u0627\u0644\u0632\u0645\u0646..."
-  };
+<div id="settings-modal" class="modal">
+  <div class="modal-content">
+    <h3>&#1578;&#1582;&#1589;&#1610;&#1589; &#1575;&#1604;&#1585;&#1608;&#1576;&#1608;&#1578;</h3>
+    <div class="color-picker">
+      <div class="color-dot" style="background:#00d2ff" onclick="changeColor('#00d2ff')"></div>
+      <div class="color-dot" style="background:#ff6b81" onclick="changeColor('#ff6b81')"></div>
+      <div class="color-dot" style="background:#a29bfe" onclick="changeColor('#a29bfe')"></div>
+      <div class="color-dot" style="background:#55efc4" onclick="changeColor('#55efc4')"></div>
+    </div>
+    <button class="option-btn" onclick="changeShape('25px')">&#1588;&#1603;&#1604; &#1583;&#1575;&#1574;&#1585;&#1610;</button>
+    <button class="option-btn" onclick="changeShape('8px')">&#1588;&#1603;&#1604; &#1605;&#1585;&#1576;&#1593;</button>
+    <button class="option-btn" onclick="changeShape('50%')">&#1588;&#1603;&#1604; &#1603;&#1585;&#1608;&#1610;</button>
+    <button class="option-btn close-btn" onclick="closeModal('settings-modal')">&#1573;&#1594;&#1604;&#1575;&#1602;</button>
+  </div>
+</div>
 
-  function setEmotion(m) {
-    const f = document.getElementById('robot-face'), s = document.getElementById('robot-status');
-    if (m === 'happy') { f.innerText = '* _ *'; s.innerText = '\u0641\u0631\u062d\u0627\u0646'; }
-    else if (m === 'sad') { f.innerText = 'T _ T'; s.innerText = '\u062d\u0632\u064a\u0646'; }
-    else if (m === 'study') { f.innerText = 'B _ B'; s.innerText = '\u0627\u0644\u0643\u062a\u0627\u0628'; }
-    else { f.innerText = '^ _ ^'; s.innerText = '\u0633\u0639\u064a\u062f'; }
-  }
+<div id="games-modal" class="modal">
+  <div class="modal-content">
+    <h3>&#1571;&#1604;&#1593;&#1575;&#1576; &#1575;&#1604;&#1589;&#1601; &#1575;&#1604;&#1587;&#1575;&#1576;&#1593;</h3>
+    <div id="term-select">
+      <button class="option-btn" onclick="startQuiz(1)">&#1575;&#1604;&#1601;&#1589;&#1604; &#1575;&#1604;&#1571;&#1608;&#1604;</button>
+      <button class="option-btn" onclick="startQuiz(2)">&#1575;&#1604;&#1601;&#1589;&#1604; &#1575;&#1604;&#1579;&#1575;&#1606;&#1610;</button>
+      <button class="option-btn" onclick="startQuiz(3)">&#1575;&#1604;&#1601;&#1589;&#1604; &#1575;&#1604;&#1579;&#1575;&#1604;&#1579;</button>
+    </div>
+    <div id="quiz-area" style="display:none;">
+      <h4 id="quiz-q"></h4>
+      <div id="quiz-options"></div>
+      <p id="quiz-feedback"></p>
+    </div>
+    <button class="option-btn close-btn" onclick="closeModal('games-modal')">&#1573;&#1594;&#1604;&#1575;&#1602;</button>
+  </div>
+</div>
 
-  function sendMessage() {
-    const inp = document.getElementById('user-input'), txt = inp.value.trim();
-    if (!txt) return;
-    addMsg(txt, 'user-msg'); inp.value = '';
-    setTimeout(() => {
-      let rep = "";
-      if (txt.includes("\u062d\u0632\u064a\u0646") || txt.includes("\u0632\u0639\u0644\u0627\u0646")) {
-        setEmotion('sad'); rep = "\u0644\u0627 \u062a\u062d\u0632\u0646\u064a\u060c \u0623\u0646\u0627 \u0628\u062c\u0627\u0646\u0628\u0643!";
-      } else if (txt.includes("\u0641\u0631\u062d\u0627\u0646") || txt.includes("\u0633\u0639\u064a\u062f")) {
-        setEmotion('happy'); rep = "\u0641\u0631\u062d\u062a\u0643 \u062a\u0633\u0639\u062f\u0646\u064a \u062c\u062f\u0627\u064b!";
-      } else {
-        const found = book.find(i => txt.includes(i.k));
-        if (found) { setEmotion('study'); rep = found.a; }
-        else { setEmotion('normal'); rep = "\u063a\u064a\u0631 \u0645\u0648\u062c\u0648\u062f \u0628\u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u062d\u0627\u0644\u064a\u0627\u064b!"; }
-      }
-      addMsg(rep, 'bot-msg');
-    }, 300);
-  }
-
-  function addMsg(t, c) {
-    const b = document.getElementById('chat-box'), d = document.createElement('div');
-    d.className = 'msg ' + c; d.innerText = t; b.appendChild(d); b.scrollTop = b.scrollHeight;
-  }
-  function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-  function closeModal(id) {
-    document.getElementById(id).style.display = 'none';
-    document.getElementById('term-select').style.display = 'block';
-    document.getElementById('quiz-area').style.display = 'none';
-  }
-  function changeColor(c) { document.documentElement.style.setProperty('--robot-color', c); }
-  function changeShape(r) { document.getElementById('robot-container').style.borderRadius = r; }
-
-  function startQuiz(t) {
-    document.getElementById('term-select').style.display = 'none';
-    document.getElementById('quiz-area').style.display = 'block';
-    document.getElementById('quiz-feedback').innerText = '';
-    const d = quizzes[t]; document.getElementById('quiz-q').innerText = d.q;
-    const oDiv = document.getElementById('quiz-options'); oDiv.innerHTML = '';
-    d.o.forEach((opt, idx) => {
-      const btn = document.createElement('button'); btn.className = 'option-btn'; btn.innerText = opt;
-      btn.onclick = () => {
-        if (idx === d.c) { document.getElementById('quiz-feedback').innerText = "\u0635\u062d\u064a\u062d \u0645\u0646 \u0627\u0644\u0643\u062a\u0627\u0628!"; setEmotion('happy'); }
-        else { document.getElementById('quiz-feedback').innerText = "\u062e\u0637\u0623\u060c \u0631\u0627\u062c\u0639\u064a \u0627\u0644\u0643\u062a\u0627\u0628!"; setEmotion('sad'); }
-      };
-      oDiv.appendChild(btn);
-    });
-  }
-  function readStory(n) {
-    const b = document.getElementById('story-text'); b.style.display = 'block'; b.innerText = stories[n];
-  }
-</script>
-</body>
-</html>
+<div id="stories-modal" class="modal">
+  <div class="modal-content">
+    <h3>&#1605;&#1603;&#1578;&#1576;&#1577; &#1575;&#1604;&#1585;&#1608;&#1575;&#1610;&#1575;&#1578;</h3>
+    <button class="option-btn" onclick="readStory(1)">&#1576;&#1587;&#1578;&#1575;&#1606; &#1575;&#1604;&#1578;&#1601;&#1575;&#1581; &#1575;&#1604;&#1605;&#1581;&#1585;&#1605;</button>
+    <button class="option-btn" onclick="readStory(2)">&#1575;&#1604;&#1605;&#1581;&#1591;&#1577; 005 &#1608;&#1587;&#1585; &#1575;&#1604;&#1584;&#1575;&#1603;&#1585;&#1577;</button>
+    <div id="story-text" style="text-align:right; background:#0b1124; padding:12px; border-radius:10px; margin-top:10px; display:none; line-height:1.7; font-size:13px; max-height:280px; overflow-y:auto;"></div>
+    <button class="option-btn close-btn" onclick="closeModal('stories-modal')">&#1573;&#1594;&#1604;&#1575;&#1602;</button>
+  </div>
+</div>
